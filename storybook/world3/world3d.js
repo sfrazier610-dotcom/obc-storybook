@@ -10,6 +10,8 @@ import { clone as cloneSkel } from "./vendor/three/addons/utils/SkeletonUtils.js
 function hasGL(){try{var c=document.createElement("canvas");return !!(window.WebGLRenderingContext&&(c.getContext("webgl2")||c.getContext("webgl")))}catch(e){return false}}
 function still(){if(window.OBC_STILL)return true;try{if(localStorage.getItem("obcSbCalm")==="1")return true}catch(e){}return matchMedia("(prefers-reduced-motion: reduce)").matches}
 
+function glNote(){var n=document.getElementById("w-gl-fallback");if(n)n.hidden=false}
+if(!hasGL())glNote();
 if(!/[?&]art=/.test(location.search)&&hasGL())boot();
 
 var U=0.05;
@@ -45,6 +47,7 @@ var GUIDE={anx:"amber",ptsd:"abby",rel:"shanna",ocd:"aspen",adhd:"aspen",ed:"sco
 
 function boot(){
   var renderer=new THREE.WebGLRenderer({antialias:false,alpha:false,powerPreference:"high-performance"});
+  renderer.domElement.addEventListener("webglcontextlost",function(ev){ev.preventDefault();glNote();});
   renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.shadowMap.enabled=false;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;

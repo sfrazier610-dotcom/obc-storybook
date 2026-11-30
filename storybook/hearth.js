@@ -28,7 +28,7 @@ function label(long,short,pressed,title){
   if(!btn)return;
   btn.disabled=!!still();
   btn.setAttribute('aria-pressed',pressed?'true':'false');
-  btn.setAttribute('aria-label',long);
+  btn.setAttribute('aria-label',long+' ('+short+')');
   btn.title=title;
   btn.innerHTML='<span class="hs-long">'+long+'</span><span class="hs-short">'+short+'</span>';
 }

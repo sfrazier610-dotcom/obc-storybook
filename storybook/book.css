@@ -63,10 +63,19 @@ p{margin:0 0 .9em}
  .book-btn .long{display:none}.book-btn .short{display:inline}
 }
 @media (max-width:560px){.top-calm{white-space:normal;max-width:none;padding:4px 10px;font-size:14px;text-align:center}.top{gap:6px}}
+.sb-call{display:none;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border-radius:999px;background:#8a2d2b;color:#fff7e6;text-decoration:none;font:600 14px/1.1 ui-sans-serif,system-ui,sans-serif;white-space:nowrap}
+@media (max-width:899px){
+ .sb-call{display:inline-flex}
+ .crisis{font-size:12px;line-height:1.25;padding:4px 8px}
+ .crisis a{min-height:0;min-width:0;margin:0;padding:0 2px;display:inline}
+}
 @media (max-width:420px){
- .top{padding:8px}
+ .top{padding:6px 8px;gap:6px}
+ .brand{font-size:16px}
+ .brand .brand-mark{height:22px}
  .pro-view{font-size:13px}
- .book-btn{padding:8px 10px}
+ .book-btn{padding:6px 10px}
+ .sb-call{padding:0 10px;font-size:13px}
  .mnav .tbtn{padding:0 8px;font-size:13px;white-space:normal}
  .step-path button{width:100%;max-width:44px;height:auto;aspect-ratio:1}
 }
