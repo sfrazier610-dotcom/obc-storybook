@@ -120,7 +120,7 @@ const fix=()=>g.querySelectorAll('article.card .avatar:not(.has-portrait)').forE
  im.className='portrait';im.loading='lazy';im.decoding='async';im.width=im.height=480;im.alt=n+(cr?', '+cr:'');
  im.onload=()=>{a.removeAttribute('aria-hidden');a.setAttribute('role','img');a.setAttribute('aria-label',im.alt);im.alt='';};
  im.onerror=()=>{im.remove();a.classList.remove('has-portrait');a.classList.add('portrait-failed');};
- im.src='../professional/img/team/'+f+'.webp';a.appendChild(im);});
+ im.src='../professional/img/team/'+f+'-384.webp';im.srcset='../professional/img/team/'+f+'-192.webp 192w, ../professional/img/team/'+f+'-384.webp 384w';im.sizes='160px';a.appendChild(im);});
 fix();new MutationObserver(fix).observe(g,{childList:true,subtree:true});})();
 
 /* Charm cards: grow each card to fit its face so nothing is clipped (Edge/zoom-safe). */

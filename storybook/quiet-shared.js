@@ -1,6 +1,6 @@
 /* Quiet Library: restored interactive chapters.
    Insurance, fees, and FAQ blocks below stay aligned with ../shared/app.js.
-   The quiz block is the Chapter I matcher: same weights (+3 / +2 / +1) and the same gender filter.
+   The quiz block is the Chapter III matcher: same weights (+3 / +2 / +1) and the same gender filter.
    Labeled exception: a telehealth answer does not apply in-person office points. */
 (function(){if(!document.querySelector('#quiz')||!window.OBC)return;
 const D=window.OBC,$=s=>document.querySelector(s),C=D.concernLabels,M=D.modLabels;

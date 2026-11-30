@@ -206,7 +206,7 @@ body.printing #printView{display:block}
   <svg class="flr tl" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M3 37V12C3 7 7 3 12 3h25" fill="none" stroke="#c89b3c" stroke-width="2.5"/><path d="M9 31V15c0-3 3-6 6-6h16" fill="none" stroke="#f0d79a" stroke-width="1.2"/><circle cx="12" cy="12" r="3" fill="#6e1f24" stroke="#f0d79a" stroke-width="1"/><path d="M18 12c3-4 7-4 9 0M12 18c-4 3-4 7 0 9" fill="none" stroke="#c89b3c" stroke-width="1.2"/></svg><svg class="flr tr" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M3 37V12C3 7 7 3 12 3h25" fill="none" stroke="#c89b3c" stroke-width="2.5"/><path d="M9 31V15c0-3 3-6 6-6h16" fill="none" stroke="#f0d79a" stroke-width="1.2"/><circle cx="12" cy="12" r="3" fill="#6e1f24" stroke="#f0d79a" stroke-width="1"/><path d="M18 12c3-4 7-4 9 0M12 18c-4 3-4 7 0 9" fill="none" stroke="#c89b3c" stroke-width="1.2"/></svg><svg class="flr bl" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M3 37V12C3 7 7 3 12 3h25" fill="none" stroke="#c89b3c" stroke-width="2.5"/><path d="M9 31V15c0-3 3-6 6-6h16" fill="none" stroke="#f0d79a" stroke-width="1.2"/><circle cx="12" cy="12" r="3" fill="#6e1f24" stroke="#f0d79a" stroke-width="1"/><path d="M18 12c3-4 7-4 9 0M12 18c-4 3-4 7 0 9" fill="none" stroke="#c89b3c" stroke-width="1.2"/></svg><svg class="flr br" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M3 37V12C3 7 7 3 12 3h25" fill="none" stroke="#c89b3c" stroke-width="2.5"/><path d="M9 31V15c0-3 3-6 6-6h16" fill="none" stroke="#f0d79a" stroke-width="1.2"/><circle cx="12" cy="12" r="3" fill="#6e1f24" stroke="#f0d79a" stroke-width="1"/><path d="M18 12c3-4 7-4 9 0M12 18c-4 3-4 7 0 9" fill="none" stroke="#c89b3c" stroke-width="1.2"/></svg>
   <div class="bar" role="toolbar" aria-label="Game controls">
     <button class="btn ribbon" id="bJournal" type="button" aria-label="Open your field journal">Journal</button>
-    <button class="btn" id="bSound" type="button" aria-pressed="false" aria-label="Sound effects: off. Press to turn on.">Sound: off</button>
+    <button class="btn" id="bSound" type="button" aria-pressed="false" aria-label="Sound: off. Press to turn sound effects on.">Sound: off</button>
     <button class="btn" id="bMotion" type="button" aria-pressed="false" aria-label="Reduce motion">Reduce motion: off</button>
     <button class="btn" id="bSettings" type="button" aria-label="Open settings and reset">Settings</button>
     <span class="status" id="status" aria-live="polite"></span>
@@ -225,7 +225,7 @@ body.printing #printView{display:block}
 <div class="modal" id="settings" hidden role="dialog" aria-modal="true" aria-labelledby="sTitle"><div class="sheet" id="sSheet"></div></div>
 <footer class="foot">
   <p>In crisis? Call or text <a href="tel:988">988</a> (Suicide &amp; Crisis Lifeline, 24/7) · Utah: <a href="https://safeut.org" target="_blank" rel="noopener noreferrer">SafeUT</a> · Emergency: <a href="tel:911">911</a></p>
-  <p><a href="/professional/intake.html">Request an Appointment</a> · <a href="/storybook/">Back to the storybook</a> · <a href="/professional/">Go to the professional site</a></p>
+  <p><a href="/professional/intake.html">Request an Appointment</a> · <a href="tel:+13855246665">Call (385) 524-6665</a> · <a href="https://www.openbooktherapist.com/storybook/">Back to the storybook</a> · <a href="/professional/">Go to the professional site</a></p>
   <p>Trailhead is for learning. It is not therapy or a diagnosis. It collects no personal data, uses no tracking, and sends nothing anywhere. Your progress is saved only in this browser.</p>
   <p>© Open Book Counseling, PLLC · Empowering Your New Story</p>
 </footer>
@@ -1660,7 +1660,7 @@ function syncBar() {
   var sb = $('bSound'), mb = $('bMotion');
   sb.textContent = 'Sound: ' + (S.settings.muted ? 'off' : 'on');
   sb.setAttribute('aria-pressed', S.settings.muted ? 'false' : 'true');
-  sb.setAttribute('aria-label', 'Sound effects: ' + (S.settings.muted ? 'off. Press to turn on.' : 'on. Press to mute.'));
+  sb.setAttribute('aria-label', 'Sound: ' + (S.settings.muted ? 'off. Press to turn sound effects on.' : 'on. Press to turn sound effects off.'));
   mb.textContent = 'Reduce motion: ' + (reduce() ? 'on' : 'off');
   mb.setAttribute('aria-pressed', reduce() ? 'true' : 'false');
   mb.setAttribute('aria-label', 'Reduce motion: ' + (reduce() ? 'on' : 'off') + '. Removes screen shake and flashing.');
@@ -2395,6 +2395,7 @@ function showFinal() {
       linkBtn('Meet the Team', D.links.team, 'Meet the Team (opens the Open Book team page)'),
       linkBtn('Find My Match', D.links.match, 'Find My Match (opens the counselor matching page)'),
       linkBtn('Request an Appointment', D.links.request, 'Request an Appointment (opens the request page)'),
+      h('a', { cls: 'btn', href: 'tel:+13855246665', text: 'Call (385) 524-6665', 'aria-label': 'Call (385) 524-6665' }),
       B('Print My Journal', showPrint, { aria: 'Print my journal: open a printable page of my skill cards' }),
       again),
     h('p', { cls: 'note', text: D.disclaimer })
@@ -4022,7 +4023,7 @@ function openSettings() {
   }, { aria: 'Reset my progress. Asks to confirm.' });
   sh.appendChild(h('div', { cls: 'row' },
     B('Change my look', function () { closeModal('settings'); openCreatorModal(); }, { aria: 'Change my look: open the camper creator' }),
-    B('Sound: ' + (S.settings.muted ? 'off' : 'on'), function () { $('bSound').click(); openSettings(); }, { aria: 'Toggle sound effects' }),
+    B('Sound: ' + (S.settings.muted ? 'off' : 'on'), function () { $('bSound').click(); openSettings(); }, { aria: 'Sound: ' + (S.settings.muted ? 'off' : 'on') + '. Toggle sound effects' }),
     B('Reduce motion: ' + (reduce() ? 'on' : 'off'), function () { $('bMotion').click(); openSettings(); }, { aria: 'Toggle reduce motion' }),
     rb));
   var gal = h('div', { id: 'gallery' });
@@ -5741,6 +5742,7 @@ function showFinal() {
       linkBtn('Meet the Team', D.links.team, 'Meet the Team (opens the Open Book team page)'),
       linkBtn('Find My Match', D.links.match, 'Find My Match (opens the counselor matching page)'),
       linkBtn('Request an Appointment', D.links.request, 'Request an Appointment (opens the request page)'),
+      h('a', { cls: 'btn', href: 'tel:+13855246665', text: 'Call (385) 524-6665', 'aria-label': 'Call (385) 524-6665' }),
       B('Print My Journal', showPrint, { aria: 'Print my journal: open a printable page of my skill cards' })),
     h('div', { cls: 'row' }, back, B('Night Hike', function () { startNightHike(0); }, { aria: 'Night Hike: all six areas remixed under the stars' }), B('Visit your campsite', showCamp, { aria: 'Visit your campsite' }), again),
     h('p', { cls: 'note', text: D.disclaimer })
@@ -6500,7 +6502,7 @@ function drawPostcard(tip) {
   x.fillStyle = '#2b1d10'; x.font = '18px system-ui, sans-serif';
   var words = ('Skill tip: ' + tip).split(' '), line = '', y = 280;
   words.forEach(function (w) { if (x.measureText(line + w).width > 540) { x.fillText(line, 24, y); line = ''; y += 24; } line += w + ' '; }); x.fillText(line, 24, y);
-  x.font = '15px system-ui, sans-serif'; x.fillText('Open Book Counseling · openbooktherapist.com', 24, 356);
+  x.font = '15px system-ui, sans-serif'; x.fillText('Open Book Counseling · www.openbooktherapist.com/storybook/', 24, 356);
   return c;
 }
 function showPostcard() {

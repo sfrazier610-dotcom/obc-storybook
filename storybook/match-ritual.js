@@ -1,4 +1,4 @@
-/* Chapter I ritual: one question at a time, then the lantern reveal.
+/* Chapter III ritual: one question at a time, then the lantern reveal.
    Scoring stays in quiet-shared.js (same weights, with the labeled telehealth/office exception).
    This file walks the form, draws the lantern, and plays the ending. */
 (function(){
